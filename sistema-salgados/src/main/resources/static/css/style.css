@@ -247,3 +247,30 @@ dialog.modal.modal-wide { width: min(760px, 94vw); }
 .recipe-row { margin-bottom: 10px; }
 .recipe-row-main { display: grid; grid-template-columns: 1fr 110px 90px auto; gap: 8px; align-items: center; }
 .recipe-row-main select, .recipe-row-main input { min-width: 0; width: 100%; }
+
+/* ===== M3 frontend: abas, badges de tipo de movimento, quantidades e itens de compra ===== */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.tab { padding: 8px 16px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab:hover { color: var(--navy); }
+.tab-active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+.badge-info { background: #e7f0fb; color: var(--blue); }
+.badge-bad { background: var(--red-bg); color: var(--red); }
+
+.qty-in { color: var(--green); font-weight: 600; }
+.qty-out { color: var(--red); font-weight: 600; }
+
+th.th-sort { cursor: pointer; user-select: none; }
+
+.pitem { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.pitem .btn { margin-top: 22px; }
+.pitem-prev { grid-column: 1 / -1; margin: 0; min-height: 1em; }
+
+/* ===== M4: simulação de produção ===== */
+.sim-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: start; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 12px 0; }
+.sim-kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.sim-kpi span { display: block; color: var(--muted); font-size: .85em; margin-bottom: 4px; }
+.sim-kpi strong { font-size: 1.15em; color: var(--navy); }
+.sim-warn { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: var(--radius); padding: 8px 12px; margin: 6px 0; }
+.stale { opacity: .5; }

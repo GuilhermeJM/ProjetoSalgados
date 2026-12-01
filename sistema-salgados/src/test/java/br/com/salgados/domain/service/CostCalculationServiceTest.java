@@ -7,6 +7,8 @@ import java.math.BigDecimal;
 
 import org.junit.jupiter.api.Test;
 
+import br.com.salgados.exception.BusinessException;
+
 class CostCalculationServiceTest {
 
     private final CostCalculationService service = new CostCalculationService();
@@ -71,5 +73,65 @@ class CostCalculationServiceTest {
         assertValor("50", service.stockValue(bd("10000"), bd("0.005")));
         assertValor("80", service.stockValue(bd("15000"), bd("0.0053333333")));   // 79,9999995
         assertValor("0.01", service.stockValue(bd("3"), bd("0.0033333333")));     // 0,0099999999
+    }
+        // ===== M4: escala, custo unitário de produção e preço sugerido =====
+
+    private static void valor(String esperado, BigDecimal real) {
+        assertEquals(0, new BigDecimal(esperado).compareTo(real),
+                "esperado " + esperado + " mas veio " + real);
+    }
+
+    @Test
+    void fatorDeEscala_rende100_desejado250_da2ponto5() {
+        var costs = new CostCalculationService();
+        valor("2.5", costs.scaleFactor(new BigDecimal("250"), new BigDecimal("100")));
+    }
+
+    @Test
+    void quantidadeEscalada_multiplicaAntesDeDividir() {
+        var costs = new CostCalculationService();
+        // 1 un para render 100, desejado 33 -> 0,33 (mantém a fração)
+        valor("0.33", costs.scaledQuantity(new BigDecimal("1"), new BigDecimal("33"), new BigDecimal("100")));
+        // 1000 g para 100, desejado 250 -> 2500 g
+        valor("2500", costs.scaledQuantity(new BigDecimal("1000"), new BigDecimal("250"), new BigDecimal("100")));
+    }
+
+    @Test
+    void custoUnitarioDeProducao_quatroCasas() {
+        var costs = new CostCalculationService();
+        valor("0.3600", costs.productionUnitCost(new BigDecimal("72.00"), new BigDecimal("200")));
+        valor("0.3333", costs.productionUnitCost(new BigDecimal("100.00"), new BigDecimal("300")));
+    }
+
+    @Test
+    void precoSugerido_custo080_margem30_arredondaParaCima_115() {
+        var costs = new CostCalculationService();
+        valor("1.15", costs.suggestedPrice(new BigDecimal("0.80"), new BigDecimal("30")));
+    }
+
+    @Test
+    void precoSugerido_nuncaArredondaParaBaixo() {
+        var costs = new CostCalculationService();
+        // 1,00 / 0,7 = 1,428571... -> 1,43 (arredondamento comum daria 1,43; aqui o ponto é: 1,2 / 0,7 = 1,7142 -> 1,72)
+        valor("1.72", costs.suggestedPrice(new BigDecimal("1.20"), new BigDecimal("30")));
+        // 1,141 sem margem -> 1,15
+        valor("1.15", costs.suggestedPrice(new BigDecimal("1.141"), BigDecimal.ZERO));
+    }
+
+    @Test
+    void precoSugerido_margemZero_devolveOCustoNoCentavoSuperior() {
+        var costs = new CostCalculationService();
+        valor("0.80", costs.suggestedPrice(new BigDecimal("0.80"), BigDecimal.ZERO));
+    }
+
+    @Test
+    void precoSugerido_margem100ouNegativa_rejeitada() {
+        var costs = new CostCalculationService();
+        var e1 = assertThrows(BusinessException.class,
+                () -> costs.suggestedPrice(new BigDecimal("0.80"), new BigDecimal("100")));
+        assertEquals("INVALID_MARGIN", e1.getCode());
+        var e2 = assertThrows(BusinessException.class,
+                () -> costs.suggestedPrice(new BigDecimal("0.80"), new BigDecimal("-1")));
+        assertEquals("INVALID_MARGIN", e2.getCode());
     }
 }
