@@ -274,3 +274,19 @@ th.th-sort { cursor: pointer; user-select: none; }
 .sim-kpi strong { font-size: 1.15em; color: var(--navy); }
 .sim-warn { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: var(--radius); padding: 8px 12px; margin: 6px 0; }
 .stale { opacity: .5; }
+
+
+/* ===== M5: histórico e confirmação de produção (acrescentar ao final de css/style.css) ===== */
+tr.clickable { cursor: pointer; }
+tr.clickable:hover { background: var(--bg); }
+
+.hist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.hist-kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.hist-kpi .k { font-size: 12px; color: var(--muted); }
+.hist-kpi .v { font-size: 18px; font-weight: 600; margin-top: 2px; }
+.hist-note { background: var(--amber-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; }
+
+.pconf-note { margin-bottom: 12px; }
+.pconf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.pconf-table { max-height: 44vh; overflow: auto; }
+.pconf-table .input-group input { min-width: 90px; }

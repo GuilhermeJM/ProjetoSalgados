@@ -1,8 +1,9 @@
-// Tela Produção — simulação (M4) — #/producao
+// Tela Produção — simulação (M4) e confirmação (M5) — #/producao
 // O frontend só exibe o que a API devolveu. Simular NUNCA baixa estoque.
 import { api, ApiError } from '../api.js';
 import { esc, toast, parseDecimal } from '../ui.js';
 import { formatQuantity, formatCurrency, formatCostPerUnit } from '../format.js';
+import { openConfirmProduction } from './production-confirm.js';
 
 // ---------- normalização (ajustar aqui se algum nome de campo divergir) ----------
 const normProduct = (p) => ({ id: p.id, name: p.name });
@@ -65,8 +66,8 @@ export async function render(container) {
       <div class="form-error" id="s-error"></div>
       <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap">
         <button class="btn btn-primary" id="s-run" disabled>Simular</button>
-        <button class="btn" id="s-confirm" disabled title="Disponível na próxima etapa">Confirmar produção</button>
-        <span class="hint">Confirmar produção estará disponível na próxima etapa.</span>
+        <button class="btn" id="s-confirm" disabled title="Faça uma simulação para poder confirmar">Confirmar produção</button>
+        <span class="hint">Confirmar baixa o estoque e grava a produção no histórico. Fica disponível depois de uma simulação atualizada.</span>
       </div>
     </div>
     <div id="s-result"></div>`;
@@ -78,6 +79,7 @@ export async function render(container) {
   const addEl = $('#s-add');
   const marginEl = $('#s-margin');
   const runBtn = $('#s-run');
+  const confirmBtn = $('#s-confirm');
   const errEl = $('#s-error');
   const resultEl = $('#s-result');
 
@@ -88,6 +90,7 @@ export async function render(container) {
 
   function markStale() {
     if (state.result) {
+      confirmBtn.disabled = true;
       resultEl.classList.add('stale');
       errEl.textContent = 'Os dados mudaram. Clique em Simular para atualizar o resultado.';
     }
@@ -134,6 +137,7 @@ export async function render(container) {
   async function simulate() {
     clearErrors();
     resultEl.classList.remove('stale');
+    confirmBtn.disabled = true;
 
     const qty = parseDecimal(qtyEl.value);
     const add = parseDecimal(addEl.value);
@@ -159,6 +163,8 @@ export async function render(container) {
         marginPercent: margin,
       });
       renderResult(state.result);
+      confirmBtn.disabled = false;
+      confirmBtn.title = '';
     } catch (e) {
       state.result = null;
       resultEl.innerHTML = '';
@@ -233,6 +239,9 @@ export async function render(container) {
   productEl.onchange = () => { markStale(); loadRecipe(productEl.value); };
   [qtyEl, addEl, marginEl].forEach((el) => el.addEventListener('input', markStale));
   runBtn.onclick = simulate;
+  confirmBtn.onclick = () => {
+    if (state.result && !confirmBtn.disabled) openConfirmProduction(state.result);
+  };
   [qtyEl, addEl, marginEl].forEach((el) => el.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter' && !runBtn.disabled) simulate();
   }));

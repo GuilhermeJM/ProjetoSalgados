@@ -6,7 +6,7 @@ const NAV = [
   { path: '/produtos', label: 'Produtos e receitas', module: () => import('./pages/products.js') },
   { path: '/compras', label: 'Compras', module: () => import('./pages/purchases.js') },
   { path: '/producao', label: 'Produção', module: () => import('./pages/production.js') },  { path: '/estoque', label: 'Estoque', module: () => import('./pages/stock.js') },
-  { path: '/historico', label: 'Histórico' },
+  { path: '/historico', label: 'Histórico', module: () => import('./pages/history.js') },
   { path: '/relatorios', label: 'Relatórios' },
   { path: '/configuracoes', label: 'Configurações' },
 ];
