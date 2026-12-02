@@ -1,711 +1,509 @@
 # 🥟 Sistema de Gestão de Produção de Salgados
 
-> Aplicação web local para gerenciamento de ingredientes, receitas, custos, estoque e produção de salgados.
+> Aplicação web local para gerenciar ingredientes, produtos, receitas, compras, estoque e produção de salgados.
 
 **Status:** 🚧 Em desenvolvimento  
-**Versão do projeto:** 1.0 — Escopo inicial  
-**Plataforma inicial:** Linux (Fedora)  
-**Usuário-alvo:** Pequeno produtor individual
+**Escopo:** uso individual, com execução local no computador do responsável  
+**Backend:** Java 25 + Spring Boot 4.1.2  
+**Frontend:** HTML, CSS e JavaScript  
+**Banco de dados:** SQLite
 
 ---
 
 ## 📌 Sobre o projeto
 
-O **Sistema de Gestão de Produção de Salgados** é uma aplicação desenvolvida para centralizar e organizar os processos operacionais de uma pequena empresa de produção e fornecimento de salgados.
+O **Sistema de Gestão de Produção de Salgados** é uma aplicação desenvolvida para centralizar os processos operacionais de uma pequena produção de salgados.
 
-O objetivo principal é oferecer uma ferramenta que permita gerenciar ingredientes, cadastrar receitas, calcular custos de produção, controlar o estoque e armazenar o histórico das operações realizadas.
+O sistema permite cadastrar ingredientes e produtos, criar versões de receitas, registrar compras, acompanhar movimentações de estoque, simular produções e confirmar lotes fabricados. As operações ficam armazenadas em um banco SQLite local, permitindo consultar o histórico de compras, consumo e produção.
 
-A aplicação foi planejada para funcionar localmente em um computador pessoal, utilizando uma interface web acessível pelo navegador. O processamento das regras de negócio e o gerenciamento dos dados serão realizados pelo backend em Java, enquanto o armazenamento será feito em um banco de dados SQLite.
+A aplicação foi pensada para um único responsável. O backend e o banco de dados ficam no computador que executa o sistema, enquanto a interface é utilizada pelo navegador.
 
-O projeto busca substituir controles manuais e planilhas dispersas por um sistema integrado, organizado e capaz de preservar o histórico financeiro e operacional da produção.
+O objetivo é substituir controles manuais e planilhas dispersas por um fluxo integrado, com regras de negócio centralizadas em Java e preservação dos dados operacionais.
 
 ## 🎯 Objetivos
 
-- Centralizar o cadastro e gerenciamento de ingredientes.
-- Controlar entradas, saídas e disponibilidade do estoque.
-- Cadastrar produtos e suas respectivas receitas.
-- Calcular automaticamente as quantidades de ingredientes necessárias para diferentes volumes de produção.
-- Estimar o peso e o custo de fabricação dos produtos.
-- Auxiliar na formação do preço de venda.
-- Registrar compras e custos de aquisição.
-- Armazenar o histórico detalhado das produções.
-- Preservar os valores e informações utilizados em operações anteriores.
-- Disponibilizar relatórios para acompanhamento dos custos e da operação.
+- Centralizar o cadastro de ingredientes e produtos.
+- Manter receitas com controle de versões.
+- Registrar compras e atualizar o custo médio dos ingredientes.
+- Controlar saldo, entradas, saídas, perdas e ajustes de estoque.
+- Calcular quantidades necessárias para diferentes volumes de produção.
+- Estimar peso, custo total, custo unitário e preço sugerido.
+- Confirmar produções e registrar o consumo efetivo de ingredientes.
+- Preservar os valores utilizados em produções anteriores.
+- Consultar o histórico de compras, movimentações e produções.
+
+---
+
+## ✅ Estado atual do desenvolvimento
+
+O projeto já ultrapassou a etapa inicial de cadastros. A versão presente no repositório contém implementações dos principais fluxos de **M0 a M5**: cadastros, receitas, compras, estoque, simulação de produção e confirmação de produção com histórico.
+
+### Funcionalidades implementadas
+
+| Módulo | Situação | O que está disponível |
+|---|---|---|
+| Ingredientes | ✅ Implementado | Cadastro, edição, listagem, pesquisa, filtros, ativação/inativação, unidade-base e estoque mínimo. |
+| Produtos | ✅ Implementado | Cadastro, edição, listagem, pesquisa, filtros, ativação/inativação e peso unitário opcional. |
+| Receitas | ✅ Implementado | Composição por ingredientes, rendimento e criação de novas versões; a versão anterior é arquivada. |
+| Compras | ✅ Implementado | Registro e consulta de compras, itens, quantidades e valores. |
+| Estoque | ✅ Implementado | Consulta de saldo, extrato de movimentações, ajustes, registro de perdas e conciliação. |
+| Simulação de produção | ✅ Implementado | Escalonamento da receita, cálculo de ingredientes, disponibilidade, custos, peso estimado e preço sugerido. A simulação não movimenta o estoque. |
+| Confirmação de produção | ✅ Implementado | Registro transacional da produção, consumo de ingredientes e snapshots dos valores utilizados. |
+| Histórico de produção | ✅ Implementado | Consulta de produções registradas, com filtros e visualização dos detalhes. |
+
+### Áreas ainda não implementadas
+
+As opções abaixo já aparecem na navegação do frontend, mas continuam como áreas reservadas para etapas futuras:
+
+- **Painel:** indicadores e resumo geral da operação.
+- **Relatórios:** consultas consolidadas de custos, produção e consumo.
+- **Configurações:** tela para administrar preferências do sistema, como a margem-alvo.
+- **Backup e restauração:** ainda não há fluxo completo de backup/restauração exposto pela aplicação.
+- **Acesso pela rede local:** a configuração atual aceita conexões somente pelo próprio computador.
+- **Testes automatizados de interface:** a suíte atual é focada no backend; ainda não há testes end-to-end do navegador.
+
+> A presença de uma opção no menu não significa que o módulo esteja pronto. Painel, Relatórios e Configurações exibem uma indicação de que serão construídos em uma próxima etapa.
 
 ---
 
 ## 🛠️ Tecnologias utilizadas
 
-O projeto utiliza uma arquitetura web local, dividida entre frontend, backend e persistência de dados.
-
-| Tecnologia | Finalidade |
+| Tecnologia | Responsabilidade |
 |---|---|
-| Java | Linguagem principal e regras de negócio |
-| Spring Boot | Framework para construção do backend |
+| Java 25 | Linguagem principal e regras de negócio |
+| Spring Boot 4.1.2 | Inicialização e estrutura do backend web |
+| Spring Web MVC | Controllers e endpoints HTTP |
+| Spring JDBC / `JdbcTemplate` | Acesso ao banco relacional |
+| SQLite | Persistência local dos dados |
+| SQLite JDBC | Driver de conexão com SQLite |
+| Jakarta Bean Validation | Validação dos dados recebidos pela API |
 | HTML5 | Estrutura da interface |
-| CSS3 | Estilização e organização visual |
-| JavaScript | Interatividade e comunicação com a API |
-| SQLite | Banco de dados relacional local |
-| Spring JDBC / JdbcTemplate | Acesso e persistência de dados |
-| Maven | Gerenciamento de dependências e build |
-| JUnit 5 | Testes automatizados |
+| CSS3 | Estilização da interface |
+| JavaScript ES Modules | Interatividade e chamadas à API |
+| Maven Wrapper | Build, execução e testes |
+| JUnit 5 / Spring Boot Test | Testes unitários e de integração |
 | Git | Controle de versão |
-| GitHub | Hospedagem do código-fonte |
 
-### Arquitetura
-
-A aplicação utiliza uma arquitetura monolítica modular, com comunicação entre frontend e backend por meio de uma API REST.
-
-**Frontend — HTML, CSS e JavaScript**
-
-Responsável pela interface gráfica, formulários, tabelas, visualização de informações e interação com o usuário.
-
-**Backend — Java e Spring Boot**
-
-Responsável pelo processamento das requisições, validação dos dados, regras de negócio, cálculos, gerenciamento de estoque e execução das operações.
-
-**Banco de dados — SQLite**
-
-Responsável pelo armazenamento persistente dos ingredientes, produtos, receitas, compras, produções e movimentações de estoque.
-
-O próprio Spring Boot disponibilizará os arquivos do frontend e a API, mantendo a aplicação sob uma única origem local.
-
-```text
-                 USUÁRIO
-                    |
-                    v
-             NAVEGADOR WEB
-                    |
-                    v
-          HTML + CSS + JavaScript
-                    |
-                    v
-                API REST
-                    |
-                    v
-            JAVA + SPRING BOOT
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       Services  Validation  Controllers
-          |
-          v
-       Repositories
-          |
-          v
-       SQLite Database
-          |
-          v
-        empresa.db
-```
+**Observação:** a persistência é implementada com SQL e `JdbcTemplate`. O projeto não utiliza Spring Data JPA/Hibernate.
 
 ---
 
-## ⚙️ Funcionalidades
+## 🧱 Arquitetura
 
-O sistema será desenvolvido em módulos independentes, organizados de acordo com suas responsabilidades.
-
-### 1. Painel inicial
-
-Apresentar uma visão geral da operação.
-
-- Resumo do estoque.
-- Alertas de ingredientes abaixo do estoque mínimo.
-- Produções recentes.
-- Indicadores de custos.
-- Atalhos para as principais funcionalidades.
-
-### 2. Gerenciamento de ingredientes
-
-Permitir o cadastro e gerenciamento dos insumos utilizados na fabricação dos produtos.
-
-Informações previstas:
-
-- Nome do ingrediente.
-- Categoria.
-- Unidade de medida.
-- Quantidade mínima em estoque.
-- Custo médio de aquisição.
-- Disponibilidade atual.
-- Estado ativo ou inativo.
-
-### 3. Gerenciamento de produtos e receitas
-
-Permitir cadastrar os produtos fabricados e suas respectivas composições.
-
-Cada receita deverá possuir:
-
-- Produto relacionado.
-- Identificação e versão da receita.
-- Rendimento esperado.
-- Lista de ingredientes.
-- Quantidade necessária de cada ingrediente.
-- Unidade de medida.
-- Peso unitário final, quando aplicável.
-
-As receitas serão versionadas para preservar as configurações utilizadas em produções anteriores.
-
-### 4. Compras e aquisição de ingredientes
-
-Registrar as compras realizadas e atualizar automaticamente o estoque.
-
-Cada compra deverá armazenar:
-
-- Data da aquisição.
-- Ingrediente adquirido.
-- Quantidade comprada.
-- Unidade de compra.
-- Valor total pago.
-- Observações.
-
-O sistema calculará o custo médio ponderado de aquisição de cada ingrediente.
-
-### 5. Calculadora de produção
-
-Módulo responsável por calcular os ingredientes e custos necessários para produzir determinada quantidade de um produto.
-
-Funcionalidades previstas:
-
-- Seleção do produto e da receita.
-- Definição da quantidade desejada.
-- Cálculo proporcional dos ingredientes.
-- Cálculo do peso estimado da produção.
-- Consulta da disponibilidade em estoque.
-- Estimativa do custo total.
-- Cálculo do custo por unidade.
-- Simulação de diferentes quantidades.
-- Estimativa de preço de venda.
-
-A simulação não deverá modificar o estoque.
-
-### 6. Controle de estoque
-
-Gerenciar as movimentações dos ingredientes.
-
-Operações previstas:
-
-- Entrada por compra.
-- Saída por produção.
-- Registro de perdas e desperdícios.
-- Ajustes manuais.
-- Consulta de saldo atual.
-- Histórico de movimentações.
-- Identificação de estoque insuficiente.
-
-Todas as movimentações confirmadas deverão possuir registro histórico.
-
-### 7. Histórico de produção
-
-Armazenar e disponibilizar os registros das produções realizadas.
-
-Cada produção deverá preservar:
-
-- Produto fabricado.
-- Versão da receita utilizada.
-- Quantidade solicitada.
-- Quantidade efetivamente produzida.
-- Ingredientes utilizados.
-- Quantidades consumidas.
-- Custos individuais.
-- Custo total.
-- Custo por unidade.
-- Data da produção.
-
-Os valores históricos não deverão ser alterados quando os preços dos ingredientes ou as receitas forem modificados posteriormente.
-
-### 8. Relatórios
-
-Disponibilizar informações para acompanhamento da operação.
-
-Relatórios planejados:
-
-- Custos de produção por período.
-- Consumo de ingredientes.
-- Histórico de compras.
-- Evolução dos custos de aquisição.
-- Produtos mais fabricados.
-- Despesas com ingredientes.
-- Comparação entre custos de diferentes produções.
-
----
-
-## 🏗️ Estrutura planejada do backend
-
-A organização do backend seguirá a separação de responsabilidades entre as camadas da aplicação.
+A aplicação utiliza uma arquitetura de **monólito modular**. O frontend é servido pelo próprio Spring Boot e se comunica com o backend por uma API REST na mesma origem.
 
 ```text
-br.com.salgados/
-│
-├── config/
-│   ├── WebConfig.java
-│   ├── DatabaseConfig.java
-│   └── AppProperties.java
-│
-├── controller/
-│   ├── DashboardController.java
-│   ├── IngredientController.java
-│   ├── ProductController.java
-│   ├── RecipeController.java
-│   ├── PurchaseController.java
-│   ├── ProductionController.java
-│   ├── StockController.java
-│   ├── ReportController.java
-│   └── BackupController.java
-│
-├── dto/
-│   ├── request/
-│   └── response/
-│
-├── domain/
-│   ├── model/
-│   ├── enums/
-│   └── service/
-│
-├── repository/
-│
-├── exception/
-│
-├── validation/
-│
-├── util/
-│
-└── SistemaSalgadosApplication.java
+NAVEGADOR
+   │
+   ├── HTML
+   ├── CSS
+   └── JavaScript (ES Modules)
+          │
+          │ HTTP / JSON
+          ▼
+SPRING BOOT
+   │
+   ├── Controllers  → recebem as requisições HTTP
+   ├── Services     → aplicam as regras de negócio
+   ├── Repositories → executam SQL por JdbcTemplate
+   ├── DTOs         → definem os dados de entrada e saída
+   └── Exceptions   → padronizam os erros da API
+          │
+          ▼
+       SQLite
 ```
 
-### Responsabilidade das camadas
+### Organização das camadas
 
 | Camada | Responsabilidade |
 |---|---|
-| Controller | Receber requisições HTTP e disponibilizar os endpoints |
-| Service | Implementar regras de negócio e casos de uso |
-| Repository | Executar consultas e operações no banco de dados |
-| Domain | Representar os conceitos e modelos do negócio |
-| DTO | Definir os dados de entrada e saída da API |
-| Config | Configurações da aplicação |
-| Validation | Validar dados e regras de entrada |
-| Exception | Padronizar o tratamento de erros |
-| Util | Funções auxiliares compartilhadas |
+| `controller` | Receber requisições e devolver respostas HTTP. |
+| `domain/model` | Representar os conceitos centrais do negócio. |
+| `domain/service` | Concentrar regras de negócio e operações. |
+| `domain/enums` | Definir valores controlados, como unidades e tipos de movimentação. |
+| `repository` | Consultar e persistir dados utilizando SQL/JDBC. |
+| `dto/request` | Modelar os dados recebidos pela API. |
+| `dto/response` | Modelar os dados devolvidos pela API. |
+| `exception` | Tratar erros de negócio, conflitos e recursos inexistentes. |
+| `config` | Configurações e verificações de inicialização. |
+| `util` | Funções auxiliares compartilhadas. |
 
-### Serviços principais
+### Serviços de domínio existentes
 
-- `IngredientService`: gerenciamento de ingredientes e consulta de custos.
-- `PurchaseService`: registro de compras e atualização do custo médio.
-- `RecipeService`: gerenciamento de receitas e versões.
-- `ProductionCalculatorService`: cálculos e simulações de produção.
-- `ProductionService`: confirmação de produção e atualização transacional do estoque.
-- `StockService`: gerenciamento de movimentações e ajustes.
-- `ReportService`: geração de relatórios.
-- `BackupService`: criação, validação e restauração de backups.
-
----
-
-## 🗄️ Modelo conceitual do banco de dados
-
-O banco de dados será relacional, utilizando SQLite.
-
-Principais entidades previstas:
-
-| Entidade | Responsabilidade |
-|---|---|
-| `Ingredient` | Cadastro de ingredientes |
-| `Product` | Cadastro de produtos fabricados |
-| `Recipe` | Receitas e versões |
-| `RecipeItem` | Ingredientes pertencentes a uma receita |
-| `Purchase` | Registro de compras |
-| `PurchaseItem` | Itens de uma compra |
-| `Production` | Registro de uma produção |
-| `ProductionItem` | Ingredientes e custos associados à produção |
-| `StockMovement` | Histórico de movimentações de estoque |
-| `AppSetting` | Configurações gerais do sistema |
-
-### Relacionamentos principais
-
-- Um produto pode possuir várias versões de receita.
-- Uma receita possui vários ingredientes.
-- Um ingrediente pode fazer parte de diversas receitas.
-- Uma compra pode conter vários itens.
-- Uma produção utiliza uma versão específica de receita.
-- Uma produção possui vários registros de consumo.
-- Um ingrediente possui diversas movimentações de estoque.
+- `IngredientService`: cadastro e gerenciamento de ingredientes.
+- `ProductService`: cadastro e gerenciamento de produtos.
+- `RecipeService`: criação e consulta de versões de receitas.
+- `PurchaseService`: registro de compras e integração com as movimentações de estoque.
+- `StockService`: saldo, ajustes, perdas, extrato e conciliação de estoque.
+- `StockRecalculationService`: recálculo do saldo e do custo médio a partir do extrato de movimentações.
+- `UnitConversionService`: conversão e validação de unidades.
+- `CostCalculationService`: cálculos de custos, margem e preço sugerido.
+- `ProductionCalculatorService`: simulação de produção sem gravação ou movimentação de estoque.
+- `ProductionService`: confirmação transacional da produção e registro do histórico.
 
 ---
 
-## 📐 Regras de negócio importantes
+## 🧾 Módulos e regras de negócio
 
-As regras abaixo deverão ser respeitadas durante toda a implementação.
+### 1. Ingredientes
 
-**Precisão financeira**
+Cada ingrediente possui nome, categoria, unidade-base, quantidade mínima, saldo, custo médio, estado ativo/inativo e indicação de permissão de quantidade fracionária.
 
-Os cálculos monetários deverão utilizar `BigDecimal` no Java, evitando problemas de precisão de ponto flutuante.
+Unidades-base aceitas:
 
-**Conversão de unidades**
+- `G`: grama.
+- `ML`: mililitro.
+- `UN`: unidade.
 
-O sistema utilizará unidades-base:
+As quantidades de massa, volume e contagem são tratadas em dimensões distintas. Não há conversão automática entre massa e volume sem uma regra de densidade específica.
 
-- Massa: grama (g).
-- Volume: mililitro (ml).
-- Contagem: unidade (un).
+### 2. Produtos e receitas
 
-Conversões previstas:
+Um produto pode possuir várias versões de receita. Cada versão registra o rendimento e a composição de ingredientes.
 
-- 1 kg = 1.000 g.
-- 1 L = 1.000 ml.
+Ao criar uma nova versão, a versão ativa anterior é arquivada. Isso permite manter a referência à composição utilizada nas produções anteriores.
 
-Não será permitida conversão automática entre massa e volume sem informação específica de densidade.
+### 3. Compras e custo médio
 
-**Custo médio ponderado**
+Uma compra registra data, observações e uma lista de itens. Cada item contém ingrediente, quantidade adquirida e valor total pago.
 
-O custo médio dos ingredientes será atualizado a cada compra.
+O custo médio ponderado é recalculado com base no saldo e no custo anteriores, somados à quantidade e ao valor da nova compra:
 
 ```text
 Novo custo médio =
-
-(saldo anterior × custo médio anterior
- + quantidade comprada × custo unitário da compra)
- /
-(saldo anterior + quantidade comprada)
+  (saldo anterior × custo médio anterior + valor da compra)
+  / (saldo anterior + quantidade comprada)
 ```
 
-**Escalonamento de receitas**
+As quantidades são convertidas para a unidade-base do ingrediente antes de serem persistidas.
+
+### 4. Estoque
+
+O estoque é acompanhado por um extrato de movimentações. Os tipos presentes no modelo incluem:
+
+- `PURCHASE`: entrada originada por compra.
+- `PRODUCTION`: saída originada por produção.
+- `ADJUSTMENT`: ajuste manual.
+- `LOSS`: perda ou desperdício.
+- `REVERSAL`: movimentação compensatória.
+
+A aplicação disponibiliza consulta de saldo, consulta de movimentações, ajuste, registro de perdas e conciliação entre o saldo armazenado e o extrato.
+
+### 5. Simulação de produção
+
+A simulação utiliza a receita selecionada e a quantidade desejada para calcular o fator de escala e as quantidades necessárias de cada ingrediente.
+
+Também apresenta disponibilidade, eventual falta de ingredientes, custo direto, custos adicionais, custo total, custo por unidade e, quando solicitado, preço sugerido.
+
+A simulação é somente leitura: **não grava uma produção e não altera o estoque**.
+
+Quando o produto possui peso unitário cadastrado, a simulação também estima o peso total a partir da quantidade desejada.
+
+### 6. Confirmação e histórico da produção
+
+A confirmação é uma operação transacional: os registros da produção, os itens consumidos e as movimentações de estoque são persistidos como uma única operação de negócio.
+
+A produção armazena snapshots, incluindo nome do produto, versão e rendimento da receita, quantidades, custos e informações dos ingredientes utilizados. Assim, mudanças futuras nos cadastros não devem reescrever o custo histórico já registrado.
+
+O fluxo atual registra produções confirmadas. O estado `DRAFT` existe no schema como possibilidade futura, mas não faz parte do fluxo implementado.
+
+---
+
+## 🗄️ Banco de dados
+
+O banco utilizado é SQLite. O schema atual contém as seguintes tabelas:
+
+| Tabela | Finalidade |
+|---|---|
+| `ingredient` | Ingredientes, unidades, saldo e custo médio. |
+| `product` | Produtos fabricados. |
+| `recipe` | Versões de receitas e rendimento. |
+| `recipe_item` | Ingredientes e quantidades de cada receita. |
+| `purchase` | Cabeçalho das compras. |
+| `purchase_item` | Itens e valores das compras. |
+| `production` | Dados e snapshots de cada produção. |
+| `production_item` | Ingredientes, quantidades e custos congelados na produção. |
+| `stock_movement` | Extrato de entradas e saídas do estoque. |
+| `app_setting` | Configurações internas persistidas. |
+
+### Localização do banco
+
+O banco não fica dentro do diretório do código-fonte. Com a configuração atual, o caminho é:
 
 ```text
-Fator de escala = quantidade desejada / rendimento original
-
-Quantidade necessária =
-quantidade cadastrada na receita × fator de escala
+~/SistemaSalgados/data/empresa.db
 ```
 
-**Precificação**
+O diretório é resolvido a partir do diretório pessoal do usuário que inicia a aplicação.
 
-Para uma margem-alvo percentual sobre o preço de venda:
+### Inicialização e integridade
 
-```text
-Custo unitário = custo total / quantidade produzida
+O arquivo `src/main/resources/schema.sql` é executado na inicialização. As tabelas são declaradas com `CREATE TABLE IF NOT EXISTS`, e a configuração atual habilita as chaves estrangeiras do SQLite.
 
-Preço sugerido = custo unitário / (1 - margem)
-```
+A aplicação também executa uma verificação de integridade do banco ao iniciar (`PRAGMA integrity_check`) e confirma que as chaves estrangeiras estão habilitadas.
 
-A margem sobre o preço de venda não deve ser confundida com markup.
-
-**Integridade do estoque**
-
-- Simulações não alteram o estoque.
-- Apenas produções confirmadas registram consumo.
-- O estoque negativo será bloqueado por padrão.
-- Compras, produções e ajustes deverão utilizar transações.
-- Correções de movimentações deverão gerar registros compensatórios, sem apagar o histórico.
-
-**Preservação histórica**
-
-As produções confirmadas deverão armazenar snapshots dos ingredientes, quantidades, preços e custos utilizados na ocasião.
-
-O histórico não deverá depender dos valores atuais dos cadastros.
+**Limitação conhecida:** o projeto ainda não utiliza uma ferramenta de migração versionada de schema. Alterações futuras na estrutura do banco devem ser feitas com cuidado para preservar os dados já existentes.
 
 ---
 
-## 🔌 API REST — Endpoints planejados
+## 🔌 API REST disponível
 
-O backend disponibilizará endpoints para comunicação com o frontend.
+Os principais endpoints presentes nos controllers atuais são:
 
-| Método | Endpoint | Finalidade |
+### Ingredientes — `/api/ingredients`
+
+| Método | Rota | Finalidade |
 |---|---|---|
-| GET | `/api/dashboard/summary` | Indicadores do painel |
-| GET | `/api/ingredients` | Listar ingredientes |
-| POST | `/api/ingredients` | Cadastrar ingrediente |
-| PUT | `/api/ingredients/{id}` | Atualizar ingrediente |
-| GET | `/api/products` | Listar produtos |
-| POST | `/api/products` | Cadastrar produto |
-| POST | `/api/products/{id}/recipes` | Criar versão de receita |
-| POST | `/api/purchases` | Registrar compra |
-| POST | `/api/production-simulations` | Simular produção |
-| POST | `/api/productions` | Confirmar produção |
-| GET | `/api/productions` | Consultar histórico |
-| GET | `/api/productions/{id}` | Consultar detalhes |
-| GET | `/api/stock/balance` | Consultar estoque |
-| GET | `/api/stock/movements` | Consultar movimentações |
-| POST | `/api/stock/adjustments` | Registrar ajuste |
-| GET | `/api/reports/production-costs` | Consultar custos |
-| POST | `/api/backups` | Criar backup |
+| `GET` | `/api/ingredients` | Listar com filtros opcionais `search`, `category` e `active`. |
+| `GET` | `/api/ingredients/{id}` | Consultar um ingrediente. |
+| `POST` | `/api/ingredients` | Cadastrar ingrediente. |
+| `PUT` | `/api/ingredients/{id}` | Atualizar ingrediente. |
+| `PATCH` | `/api/ingredients/{id}/status` | Ativar ou inativar ingrediente. |
 
-*Os endpoints representam o contrato inicial proposto e poderão ser refinados durante a implementação.*
+### Produtos — `/api/products`
 
----
-
-## 🖥️ Interface do usuário
-
-A interface será desenvolvida com HTML, CSS e JavaScript, priorizando a utilização em computadores.
-
-A navegação principal será organizada em uma barra lateral.
-
-Seções previstas:
-
-1. Painel.
-2. Ingredientes.
-3. Produtos e receitas.
-4. Compras.
-5. Produção.
-6. Estoque.
-7. Histórico.
-8. Relatórios.
-9. Configurações.
-
-### Diretrizes visuais
-
-- Interface limpa e objetiva.
-- Navegação simples.
-- Tabelas com busca e filtros.
-- Formulários com unidades de medida explícitas.
-- Indicadores visuais de estoque.
-- Confirmação antes de operações que alterem o estoque.
-- Mensagens claras de sucesso, erro e validação.
-
-**Idioma:** Português (Brasil).  
-**Moeda:** Real brasileiro (R$).  
-**Formato de data:** DD/MM/AAAA.
-
----
-
-## 🗺️ Roadmap de desenvolvimento
-
-O desenvolvimento será dividido em marcos, permitindo validar cada parte antes de avançar.
-
-| Marco | Etapa | Resultado esperado |
+| Método | Rota | Finalidade |
 |---|---|---|
-| M0 | Fundação | Projeto Spring Boot, SQLite e frontend inicial |
-| M1 | Cadastros | Ingredientes, produtos e categorias |
-| M2 | Receitas | Receitas, ingredientes e versões |
-| M3 | Compras e estoque | Compras, custo médio e movimentações |
-| M4 | Calculadora | Simulação de quantidades, peso e custos |
-| M5 | Produção e histórico | Confirmação transacional e histórico detalhado |
-| M6 | Relatórios e backup | Relatórios, backup e restauração |
-| M7 | Finalização | Testes completos e empacotamento da aplicação |
+| `GET` | `/api/products` | Listar com filtros opcionais `search`, `category` e `active`. |
+| `GET` | `/api/products/{id}` | Consultar um produto. |
+| `POST` | `/api/products` | Cadastrar produto. |
+| `PUT` | `/api/products/{id}` | Atualizar produto. |
+| `PATCH` | `/api/products/{id}/status` | Ativar ou inativar produto. |
 
-### Prioridade de implementação
+### Receitas
 
-**P0 — Essencial para o MVP**
+| Método | Rota | Finalidade |
+|---|---|---|
+| `GET` | `/api/products/{productId}/recipes` | Listar versões de receita de um produto. |
+| `POST` | `/api/products/{productId}/recipes` | Criar uma nova versão de receita. |
+| `GET` | `/api/recipes/{id}` | Consultar uma receita. |
 
-- Cadastros.
-- Receitas.
+### Compras — `/api/purchases`
+
+| Método | Rota | Finalidade |
+|---|---|---|
+| `GET` | `/api/purchases` | Listar compras; aceita `from`, `to` e `ingredientId`. |
+| `GET` | `/api/purchases/{id}` | Consultar uma compra. |
+| `POST` | `/api/purchases` | Registrar uma compra. |
+
+### Estoque — `/api/stock`
+
+| Método | Rota | Finalidade |
+|---|---|---|
+| `GET` | `/api/stock/balance` | Consultar saldos; aceita filtros como `search`, `category`, `active` e `belowMinimum`. |
+| `GET` | `/api/stock/movements` | Consultar movimentações; aceita ingrediente, tipo, período e limite. |
+| `POST` | `/api/stock/adjustments` | Registrar ajuste manual. |
+| `POST` | `/api/stock/losses` | Registrar perda ou desperdício. |
+| `GET` | `/api/stock/reconciliation` | Verificar divergências de conciliação sem corrigir. |
+| `POST` | `/api/stock/reconciliation` | Executar a correção das divergências identificadas. |
+
+### Produção
+
+| Método | Rota | Finalidade |
+|---|---|---|
+| `POST` | `/api/production-simulations` | Simular produção sem alterar o banco. |
+| `POST` | `/api/productions` | Confirmar e registrar produção. |
+| `GET` | `/api/productions` | Listar produções; aceita `from`, `to`, `productId`, `status` e `limit`. |
+| `GET` | `/api/productions/{id}` | Consultar detalhes de uma produção. |
+
+> Os endpoints acima foram conferidos nos controllers presentes no projeto. Painel, relatórios, configurações e backup ainda não possuem endpoints próprios implementados.
+
+---
+
+## 🖥️ Frontend
+
+O frontend é servido pelo Spring Boot a partir de `src/main/resources/static` e utiliza JavaScript com módulos ES. As chamadas à API usam caminhos relativos, mantendo frontend e backend na mesma origem.
+
+### Navegação atual
+
+- Ingredientes.
+- Produtos e receitas.
 - Compras.
-- Controle de estoque.
-- Calculadora de produção.
-- Confirmação de produção.
+- Produção.
+- Estoque.
 - Histórico.
-- Backup e restauração.
+- Painel — reservado para implementação futura.
+- Relatórios — reservado para implementação futura.
+- Configurações — reservado para implementação futura.
 
-**P1 — Evolução após o fluxo principal**
-
-- Relatórios aprimorados.
-- Precificação configurável.
-- Pesquisa e filtros avançados.
-- Indicadores adicionais.
-
-### Funcionalidades futuras
-
-Ficam fora do escopo inicial:
-
-- Gerenciamento de clientes.
-- Pedidos e vendas.
-- Controle de entregas.
-- Estoque de produtos acabados.
-- Controle avançado de lotes e validade.
-- Integrações externas.
-- Acesso remoto e sincronização em nuvem.
-- Múltiplos usuários.
+Idioma: Português (Brasil).  
+Moeda: Real brasileiro (R$).  
+Formato de data apresentado ao usuário: DD/MM/AAAA.
 
 ---
 
-## 🧪 Qualidade e testes
+## 🧪 Testes
 
-O projeto deverá possuir testes unitários e de integração.
+Os testes automatizados estão no diretório `src/test/java` e cobrem regras de negócio e integração com o banco de dados.
 
-A cobertura inicial deverá priorizar:
+Na cópia do projeto enviada para esta revisão, os relatórios Surefire registravam **129 testes, 0 falhas, 0 erros e 0 testes ignorados**. Esse número descreve os relatórios incluídos no ZIP e pode mudar conforme novos testes forem adicionados.
 
-- Cálculo proporcional de ingredientes.
-- Conversões de unidades.
-- Cálculo de custo médio ponderado.
-- Cálculo de custo unitário.
-- Precificação por margem.
-- Validação de estoque insuficiente.
+Coberturas presentes incluem:
+
+- Conversão e validação de unidades.
+- Cadastro de ingredientes e produtos.
+- Criação e versionamento de receitas.
+- Cálculo de custos.
 - Registro de compras.
+- Movimentações e conciliação de estoque.
+- Simulação de produção.
 - Confirmação de produção.
-- Consistência das movimentações.
-- Preservação dos valores históricos.
-- Backup e restauração.
+- Rollback em caso de falha durante a confirmação.
 
-**Critério de qualidade:** nenhuma operação confirmada poderá deixar divergências entre o saldo de estoque e o histórico de movimentações.
+### Executar os testes
 
----
-
-## 🔐 Segurança, armazenamento e execução
-
-O sistema será executado localmente, sem depender de conexão com a internet para seu funcionamento.
-
-Endereço local previsto:
-
-```text
-http://127.0.0.1:8080
-```
-
-O backend deverá aceitar conexões somente pelo endereço de loopback no MVP.
-
-Não haverá autenticação interna inicialmente, considerando que a aplicação será utilizada por uma única pessoa no próprio computador.
-
-O banco de dados será armazenado fora do diretório do código-fonte.
-
-```text
-SistemaSalgados/
-│
-├── app/
-│   └── sistema-salgados.jar
-│
-├── data/
-│   ├── empresa.db
-│   └── backups/
-│
-├── logs/
-│
-└── iniciar-sistema.sh
-```
-
-O arquivo `empresa.db` e os backups não deverão ser enviados ao GitHub.
-
-A aplicação deverá possuir mecanismos de backup consistente, validação e restauração do banco de dados.
-
----
-
-## 🚀 Execução do projeto
-
-### Requisitos previstos
-
-- JDK compatível com a versão configurada no projeto (Java 21 LTS ou superior como referência inicial).
-- Maven.
-- Navegador web.
-- Sistema operacional Linux ou Windows.
-
-### Inicialização em desenvolvimento
-
-Após a configuração do backend com Spring Boot e Maven Wrapper:
+No Fedora/Linux, a partir do diretório `sistema-salgados`:
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+./mvnw test
+```
 
-cd SistemaSalgados
+Para executar a aplicação:
 
-cd backend
-
+```bash
 ./mvnw spring-boot:run
 ```
 
-A aplicação deverá ficar disponível em:
+A aplicação fica disponível localmente em:
 
 ```text
 http://127.0.0.1:8080
 ```
 
-No Fedora/Linux, pode ser necessário conceder permissão de execução ao Maven Wrapper:
+Caso o Maven Wrapper não tenha permissão de execução:
 
 ```bash
 chmod +x mvnw
 ```
 
-> Os comandos representam o fluxo de execução previsto. A inicialização definitiva dependerá da configuração do projeto e do diretório de dados do SQLite.
-
 ---
 
-## 📁 Organização geral do repositório
+## 💻 Requisitos e configuração do ambiente
 
-```text
-SistemaSalgados/
-│
-├── backend/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/
-│   │       │   └── br/com/salgados/
-│   │       │       ├── config/
-│   │       │       ├── controller/
-│   │       │       ├── dto/
-│   │       │       ├── domain/
-│   │       │       ├── repository/
-│   │       │       ├── validation/
-│   │       │       ├── exception/
-│   │       │       └── util/
-│   │       │
-│   │       └── resources/
-│   │           ├── static/
-│   │           │   ├── css/
-│   │           │   ├── js/
-│   │           │   ├── pages/
-│   │           │   └── index.html
-│   │           │
-│   │           └── application.properties
-│   │
-│   ├── pom.xml
-│   └── mvnw
-│
-├── docs/
-│   └── especificacao-projeto.pdf
-│
-├── .gitignore
-│
-└── README.md
+- JDK 25, conforme definido em `pom.xml`.
+- Maven Wrapper incluído no projeto (não é necessário instalar Maven separadamente para o fluxo usual).
+- Navegador web atualizado.
+- Fedora/Linux é o ambiente inicial utilizado no desenvolvimento.
+
+### Clonar e executar
+
+O repositório contém o diretório da aplicação chamado `sistema-salgados` na raiz do projeto:
+
+```bash
+git clone <URL_DO_REPOSITORIO>
+cd <NOME_DO_REPOSITORIO>/sistema-salgados
+chmod +x mvnw
+./mvnw spring-boot:run
 ```
 
-Os diretórios `data/` e `logs/` serão definidos no ambiente de execução e não deverão armazenar dados reais versionados no repositório.
+Para executar os testes:
+
+```bash
+./mvnw test
+```
 
 ---
 
-## 📚 Documentação
+## 🔒 Execução, rede e segurança
 
-O projeto possui uma especificação funcional e técnica que serve como documento de referência para o desenvolvimento.
+A configuração atual em `application.properties` utiliza:
 
-A documentação contempla:
+```properties
+server.address=127.0.0.1
+server.port=8080
+```
 
-- Arquitetura da aplicação.
-- Requisitos funcionais e não funcionais.
-- Modelo do backend.
-- Modelo conceitual do banco de dados.
-- Regras de negócio.
-- Contrato inicial da API REST.
-- Referência visual do frontend.
-- Fluxos operacionais.
-- Roadmap de desenvolvimento.
-- Critérios de aceite.
-- Estratégia de backup e segurança.
+Isso significa que a aplicação aceita conexões somente pelo próprio computador. O acesso padrão é local e não fica disponível automaticamente para outros computadores da rede.
 
-Consulte o documento de especificação disponível no diretório `docs/`.
+O projeto foi concebido para uso individual e **ainda não possui autenticação de usuários**. Antes de permitir acesso pela rede local ou pela internet, será necessário rever a configuração de rede e implementar controles de acesso adequados. Não exponha a porta da aplicação diretamente à internet.
+
+O banco e seus dados ficam fora do repositório. O arquivo `empresa.db`, cópias de segurança e dados reais não devem ser enviados ao GitHub.
 
 ---
 
-## 📌 Estado atual do projeto
+## 📁 Estrutura atual do repositório
 
-O projeto encontra-se em fase inicial de desenvolvimento e planejamento técnico.
+```text
+ProjetoSalgados/
+│
+├── README.md
+│
+└── sistema-salgados/
+    ├── .mvn/
+    │   └── wrapper/
+    ├── mvnw
+    ├── mvnw.cmd
+    ├── pom.xml
+    ├── .gitignore
+    │
+    └── src/
+        ├── main/
+        │   ├── java/br/com/salgados/
+        │   │   ├── config/
+        │   │   ├── controller/
+        │   │   ├── domain/
+        │   │   │   ├── enums/
+        │   │   │   ├── model/
+        │   │   │   └── service/
+        │   │   ├── dto/
+        │   │   │   ├── request/
+        │   │   │   └── response/
+        │   │   ├── exception/
+        │   │   ├── repository/
+        │   │   └── util/
+        │   │
+        │   └── resources/
+        │       ├── application.properties
+        │       ├── schema.sql
+        │       └── static/
+        │           ├── index.html
+        │           ├── css/
+        │           └── js/
+        │               ├── app.js
+        │               ├── api.js
+        │               ├── format.js
+        │               ├── ui.js
+        │               └── pages/
+        │
+        └── test/java/br/com/salgados/
+            └── domain/service/
+```
 
-A arquitetura, os módulos, os requisitos e as regras de negócio foram definidos como referência para a construção do MVP.
+Arquivos gerados durante a compilação e execução, como `target/`, não fazem parte do código-fonte que deve ser versionado.
 
-As funcionalidades serão implementadas progressivamente, seguindo os marcos estabelecidos no roadmap.
+---
+
+## 🗺️ Próximas etapas
+
+As próximas entregas devem priorizar a estabilização do fluxo principal e a conclusão dos recursos que ainda estão reservados.
+
+1. **Estabilização:** validar persistência após reiniciar a aplicação e revisar os fluxos completos de compra, estoque e produção.
+2. **Backup e restauração:** implementar cópia consistente do SQLite, validação e procedimento de recuperação.
+3. **Painel:** apresentar saldo de estoque, alertas, produções recentes e indicadores úteis.
+4. **Relatórios:** consolidar custos, consumo, compras e produção por período.
+5. **Configurações:** disponibilizar preferências atualmente mantidas internamente, como a margem-alvo.
+6. **Testes de frontend:** testar navegação, formulários, mensagens e fluxos completos no navegador.
+7. **Distribuição:** preparar inicialização simplificada e empacotamento para o ambiente de uso.
+8. **Acesso em rede local:** somente se necessário, após definir como proteger a aplicação sem autenticação multiusuário.
+
+Funcionalidades como pedidos, vendas, clientes, entregas, produtos acabados e sincronização em nuvem permanecem fora do escopo atual.
 
 ---
 
 ## 👨‍💻 Desenvolvimento
 
-Projeto desenvolvido individualmente, com foco na aplicação prática de conhecimentos de:
+Projeto desenvolvido individualmente, com foco na aplicação prática de:
 
-- Programação Orientada a Objetos.
+- Programação Orientada a Objetos e organização em camadas.
 - Java e Spring Boot.
-- Desenvolvimento web.
-- APIs REST.
-- Modelagem de bancos de dados relacionais.
-- SQL e persistência de dados.
-- Engenharia de software.
-- Testes automatizados.
+- Desenvolvimento web com HTML, CSS e JavaScript.
+- APIs REST e comunicação HTTP.
+- SQL e modelagem relacional.
+- Persistência com SQLite e JDBC.
+- Regras de negócio, transações e integridade de dados.
+- Testes unitários e de integração.
 - Controle de versão com Git.
-
----
 
 ## 📄 Licença
 
-Licença ainda não definida.
-
+A licença do projeto ainda não foi definida.
