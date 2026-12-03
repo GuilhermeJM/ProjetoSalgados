@@ -124,3 +124,8 @@ INSERT OR IGNORE INTO app_setting (key, value) VALUES ('target_margin_percent', 
 -- No máximo uma versão ACTIVE por produto
 CREATE UNIQUE INDEX IF NOT EXISTS idx_recipe_one_active
     ON recipe (product_id) WHERE status = 'ACTIVE';
+
+INSERT OR IGNORE INTO app_setting (key, value) VALUES ('backup_auto_on_exit', 'true');
+INSERT OR IGNORE INTO app_setting (key, value) VALUES ('backup_keep_daily', '7');
+INSERT OR IGNORE INTO app_setting (key, value) VALUES ('backup_keep_weekly', '4');
+INSERT OR IGNORE INTO app_setting (key, value) VALUES ('backup_extra_dir', '');

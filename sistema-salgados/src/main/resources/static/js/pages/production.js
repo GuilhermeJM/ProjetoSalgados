@@ -60,7 +60,7 @@ export async function render(container) {
           <label for="s-margin">Margem desejada (%)</label>
           <input id="s-margin" inputmode="decimal" autocomplete="off" placeholder="padrão do sistema">
           <div class="field-error" id="e-marginPercent"></div>
-          <div class="hint">Em branco usa a margem-alvo do sistema. A margem usada aparece no resultado.</div>
+          <div class="hint" id="s-margin-hint">Em branco usa a margem-alvo do sistema. A margem usada aparece no resultado.</div>
         </div>
       </div>
       <div class="form-error" id="s-error"></div>
@@ -130,6 +130,18 @@ export async function render(container) {
     } catch (e) {
       infoEl.textContent = '';
       toast(msgOf(e), 'error');
+    }
+  }
+
+  // margem-alvo padrão (Configurações): só informativa; o servidor é quem aplica
+  async function loadDefaultMargin() {
+    try {
+      const s = await api('GET', '/api/settings');
+      const m = Number(s.targetMarginPercent);
+      marginEl.placeholder = `padrão: ${num(m)}%`;
+      $('#s-margin-hint').innerHTML = `Em branco usa a margem-alvo do sistema (<strong>${num(m)}%</strong>, alterável em <a href="#/configuracoes">Configurações</a>). A margem usada aparece no resultado.`;
+    } catch (e) {
+      // sem a dica a tela continua funcionando
     }
   }
 
@@ -246,5 +258,5 @@ export async function render(container) {
     if (ev.key === 'Enter' && !runBtn.disabled) simulate();
   }));
 
-  await loadProducts();
+  await Promise.all([loadProducts(), loadDefaultMargin()]);
 }

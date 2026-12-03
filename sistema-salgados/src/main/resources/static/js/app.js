@@ -8,7 +8,7 @@ const NAV = [
   { path: '/producao', label: 'Produção', module: () => import('./pages/production.js') },  { path: '/estoque', label: 'Estoque', module: () => import('./pages/stock.js') },
   { path: '/historico', label: 'Histórico', module: () => import('./pages/history.js') },
   { path: '/relatorios', label: 'Relatórios' },
-  { path: '/configuracoes', label: 'Configurações' },
+  { path: '/configuracoes', label: 'Configurações', module: () => import('./pages/settings.js') },
 ];
 
 const nav = document.getElementById('nav');

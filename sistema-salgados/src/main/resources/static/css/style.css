@@ -290,3 +290,11 @@ tr.clickable:hover { background: var(--bg); }
 .pconf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .pconf-table { max-height: 44vh; overflow: auto; }
 .pconf-table .input-group input { min-width: 90px; }
+
+
+/* ===== M6a: configurações e backup (acrescentar ao final de css/style.css) ===== */
+.settings-card { padding: 16px; margin-bottom: 16px; }
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.settings-grid .settings-wide { grid-column: 1 / -1; }
+.check-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.check-row input[type="checkbox"] { width: auto; margin: 0; }
